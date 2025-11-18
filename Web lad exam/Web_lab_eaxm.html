@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Tech Connect</title>
+
+    <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+
+    <table>
+        <tr>
+            <td class="center-alignment" colspan="2">
+                <span style="color:rgb(18, 92, 210); font-size:25px;">Global Tech Connect</span>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="right-alignment">Full Name </td>
+            <td>
+                <input type="text" id="fullName" placeholder="Enter Your Name">
+                <div id="nameError" class="error"></div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="right-alignment">E-mail    </td>
+            <td>
+                <input type="text" id="email" placeholder="Enter Email">
+                <div id="emailError" class="error"></div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="right-alignment">Company</td>
+            <td>
+                <input type="text" id="company" placeholder="Enter Company Name">
+            </td>
+        </tr>
+
+        <tr>
+            <td class="right-alignment">Attendance </td>
+            <td>
+                <input type="radio" name="att" value="Virtual">Virtual
+                <input type="radio" name="att" value="In-Person">In-Person
+                <div id="attError" class="error"></div>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" class="center-alignment">
+                <button onclick="registerNow()" class="btn">Register</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" class="center-alignment">
+                <button onclick="toggleAnalytics()" id="toggleBtn" class="btn2">Show Event Analytics</button>
+            </td>
+        </tr>
+    </table>
+
+    <button id="toggleBtn" class="btn" onclick="toggleAnalytics()">Show Event Analytics</button>
+ 
+    <div id="analyticsBox">
+<h3>Event Analytics</h3>
+<table border="1" width="100%" cellpadding="8">
+<tr>
+<td>Total Registrants</td>
+<td id="totalCount">0</td>
+</tr>
+<tr>
+<td>Virtual</td>
+<td id="virtualCount">0</td>
+</tr>
+<tr>
+<td>In-Person</td>
+<td id="inPersonCount">0</td>
+</tr>
+</table>
+</div>
+ 
+ 
+<script>
+    let users = [];
+ 
+    function registerNow() {
+        let name = document.getElementById("fullName").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let company = document.getElementById("company").value.trim();
+        let attendance = document.querySelector("input[name='att']:checked");
+ 
+        // Clear previous errors
+        document.getElementById("nameError").innerHTML = "";
+        document.getElementById("emailError").innerHTML = "";
+        document.getElementById("attError").innerHTML = "";
+ 
+        let ok = true;
+ 
+        // Validate Name
+        if (name.length < 6 || name.length > 100) {
+            document.getElementById("nameError").innerHTML =
+                "Name must be between 6 and 100 characters.";
+            ok = false;
+        }
+ 
+        // Validate Email
+        if (!email.includes("@") || !email.includes(".")) {
+            document.getElementById("emailError").innerHTML =
+                "Please enter a valid professional email address.";
+            ok = false;
+        }
+ 
+        // Validate Attendance
+        if (!attendance) {
+            document.getElementById("attError").innerHTML =
+                "Please select your attendance type.";
+            ok = false;
+        }
+ 
+        if (!ok) return;
+ 
+        // Save Data
+        users.push({
+            name: name,
+            email: email,
+            company: company,
+            attendance: attendance.value
+        });
+ 
+        // Clear Form
+        document.getElementById("fullName").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("company").value = "";
+        document.querySelectorAll("input[name='att']").forEach(r => r.checked = false);
+ 
+        updateStats();
+    }
+ 
+    function toggleAnalytics() {
+        let box = document.getElementById("analyticsBox");
+        let btn = document.getElementById("toggleBtn");
+ 
+        if (box.style.display === "none" || box.style.display === "") {
+            box.style.display = "block";
+            btn.innerHTML = "Hide Event Analytics";
+        } else {
+            box.style.display = "none";
+            btn.innerHTML = "Show Event Analytics";
+        }
+    }
+ 
+    function updateStats() {
+        let virtual = users.filter(u => u.attendance === "Virtual").length;
+        let inPerson = users.filter(u => u.attendance === "In-Person").length;
+ 
+        document.getElementById("totalCount").innerHTML = users.length;
+        document.getElementById("virtualCount").innerHTML = virtual;
+        document.getElementById("inPersonCount").innerHTML = inPerson;
+    }
+</script>
+
+
+</body>
+</html>
+
+
+
+     
+    
+    
+ 
+   
+  
+     
+ 
+   
+ 
+    
+  
+    
+    
+
+    
